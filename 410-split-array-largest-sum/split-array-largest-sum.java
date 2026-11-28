@@ -1,39 +1,33 @@
 class Solution {
     public int splitArray(int[] nums, int k) {
-        int min=0;
-        int max=0;
-        for(int i:nums){
-            max+=i;
-            if(i>min){
-                min=i;
-            }
+        int low=0,high=0;
+        for(int num:nums){
+            low=Math.max(low,num);
+            high+=num;
         }
-        int res=max;
-        while(min<=max){
-            int mid=(min+max)/2;
-            if(valid(nums,k,mid)){
-                res=mid;
-                max=mid-1;
+        int ans=high;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(canSplit(nums,k,mid)){
+                ans=mid;
+                high=mid-1;
             }else{
-                min=mid+1;
+                low=mid+1;
             }
         }
-        return res;
+        return ans;
     }
-    public static boolean valid(int[] nums,int k,int mid){
+    public static boolean canSplit(int[] nums,int k,int maxSum){
         int cnt=1;
-        int sum=0;
-        int n=nums.length;
-        for(int i=0;i<n;i++){
-            sum+=nums[i];
-            if(sum>mid){
-                sum=nums[i];
+        int currsum=0;
+        for(int num:nums){
+            if(currsum+num<=maxSum){
+                currsum+=num;
+            }else{
                 cnt++;
+                currsum=num;
             }
         }
-        if(cnt<=k){
-            return true;
-        }
-        return false;
+        return cnt<=k;
     }
 }
