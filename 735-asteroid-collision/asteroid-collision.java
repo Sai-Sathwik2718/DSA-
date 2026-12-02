@@ -1,28 +1,24 @@
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
-        Stack<Integer> st=new Stack<>();
-        for(int a:asteroids){
-            boolean destroyed=false;
-            while(!st.isEmpty() && st.peek()>0 && a<0){
-                if(st.peek()<-a){
-                    st.pop();
-                }else if(st.peek()==-a){
-                    st.pop();
-                    destroyed=true;
-                    break;
-                }else{
-                    destroyed=true;
-                    break;
+        Stack<Integer> stk = new Stack<>();
+        for (int i = 0; i < asteroids.length; i++) {
+            while (!stk.isEmpty() && stk.peek() > 0 && asteroids[i] < 0 && stk.peek() < -asteroids[i]) {
+                stk.pop();
+            } // <--- Close the while loop here
+
+            if (!stk.isEmpty() && stk.peek() > 0 && asteroids[i] < 0) {
+                if (stk.peek() == -asteroids[i]) {
+                    stk.pop();
                 }
-            }
-            if(!destroyed){
-                st.push(a);
+            } else {
+                stk.push(asteroids[i]);
             }
         }
-        int[] res=new int[st.size()];
-        for(int i=res.length-1;i>=0;i--){
-            res[i]=st.pop();
+
+        int[] ans = new int[stk.size()];
+        for (int i = stk.size() - 1; i >= 0; i--) {
+            ans[i] = stk.pop();
         }
-        return res;
+        return ans;
     }
 }
