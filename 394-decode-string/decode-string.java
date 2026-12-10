@@ -1,37 +1,33 @@
 class Solution {
     public String decodeString(String s) {
-        Stack<String> st=new Stack<>();
-        int n=s.length();
-        for(int i=0;i<n;i++){
-            char ch=s.charAt(i);
-            if(Character.isDigit(ch)){
-                int num=ch-'0';
-                while(i+1 < n && Character.isDigit(s.charAt(i+1))){
-                    num=num*10+s.charAt(i+1)-'0';
-                    i++;
-                }
-                st.push(Integer.toString(num));
-            }else if(ch=='[' || (ch>='a' && ch<='z')){
-                st.push(Character.toString(ch));
-            }else if(ch==']'){
-                StringBuilder sb=new StringBuilder();
-                while(!st.peek().equals("[")){
-                    sb.append(st.pop());
-                }
-                st.pop();
-                int mul=Integer.parseInt(st.pop());
-                String str=sb.toString();
-                while(mul-->0){
-                    st.push(str);
-                }
+        Stack<Character> stk=new Stack<>();
+        for(char ch:s.toCharArray()){
+            if(ch!=']'){
+                stk.push(ch);
             }else{
-                st.push(Character.toString(ch));
+                StringBuilder str=new StringBuilder();
+                while(stk.peek()!='['){
+                    str.insert(0,stk.pop());
+                }
+                stk.pop();
+                StringBuilder num=new StringBuilder();
+                while(!stk.isEmpty() && Character.isDigit(stk.peek())){
+                    num.insert(0,stk.pop());
+                }
+                int repeat=Integer.parseInt(num.toString());
+                StringBuilder repeated=new StringBuilder();
+                for(int i=0;i<repeat;i++){
+                    repeated.append(str);
+                }
+                for(char c:repeated.toString().toCharArray()){
+                    stk.push(c);
+                }
             }
         }
-        StringBuilder ans=new StringBuilder();
-        while(!st.isEmpty()){
-            ans.append(st.pop());
+        StringBuilder res=new StringBuilder();
+        while(!stk.isEmpty()){
+            res.insert(0,stk.pop());
         }
-        return ans.reverse().toString();
+        return res.toString();
     }
 }
